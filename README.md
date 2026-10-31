@@ -6,6 +6,7 @@ Private development repository shared between the operator, GPT Web and Codex. S
 
 - [Current development baseline and continuation](CONTINUIDAD_LAB.md).
 - [Reconstructed evidence-binding review — DRAFT, not the missing original](EVIDENCE_BINDING_RECONSTRUCTED_2026-10-31.md).
+- [Compatibility with current SynapSyS (read-only contracts, v1/v2 incidents)](SYNAPSYS_COMPATIBILITY_2026-10-31.md).
 - [Reviewed technical project memory](.synapsys/memory/PUBLICATION_STATE.md).
 - [Application documentation](development/classic-branding/README.md).
 - [Historical VM handoff](HANDOFF_VM_2026-09-12.md).
