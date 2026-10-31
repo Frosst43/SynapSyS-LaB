@@ -3,12 +3,26 @@
 **Estado:** primera adaptación de solo lectura, sin despliegue ni integración de runtime  
 **Límite de autoridad:** el repositorio `Frosst43/SynapSyS` es referencia estrictamente de lectura. Todos los cambios de esta entrega pertenecen únicamente a `Frosst43/SynapSyS-LaB`.
 
+## Rama de referencia seleccionada por el operador — 2026-10-31
+
+**Autoridad de compatibilidad:** `Frosst43/SynapSyS`, rama `develop`.
+**Identidad verificada en el momento de la selección:** `b17b4cb6eef7a77c75051df4cf56fe9e2559758d` (2026-10-29).
+
+Reglas de mantenimiento para SynapSyS-LaB:
+
+- Leer los contratos y componentes de `develop` como referencia elegida. Antes de cada adaptación, consultar su SHA actual y documentar el SHA/identidad de las fuentes efectivamente revisadas; no asumir que este SHA sigue siendo el último.
+- `main` de SynapSyS está desactualizada y no es base de compatibilidad.
+- Las ramas `feature/*`, `review/*`, `candidate/*` y similares solo aportan contexto comparativo y **no autorizan** que Lab incorpore contratos todavía ausentes de `develop`. Registrar las diferencias cuando sean relevantes.
+- No modificar `Frosst43/SynapSyS` desde este proyecto. Ningún commit, rama, PR, merge, cambio de archivo, servicio ni ejecución sobre su instalación.
+- Mantener Lab independiente: contratos versionados, adaptadores genéricos, soporte para nuevas HyperIAs y proyectos de cualquier tecnología.
+- No confundir la rama elegida con una certificación de salud, versión Beta aprobada o aceptación de funcionalidades. Las pruebas y el vínculo con evidencia vigente siguen siendo necesarios.
+
 ## Referencias de SynapSyS examinadas
 
 | Fuente | Rama consultada | Commit observado |
 | --- | --- | --- |
 | Base de trabajo estable | `develop` | `b17b4cb6eef7a77c75051df4cf56fe9e2559758d` |
-| Desarrollo D2 del día | `feature/d2-stage-boundary-20261031` | `5a00488e4b4273fe1da8d2a048421408422c67d4` |
+| Desarrollo D2 del día (contexto no autoritativo) | `feature/d2-stage-boundary-20261031` | `5a00488e4b4273fe1da8d2a048421408422c67d4` |
 | `core/incident_store.py` | ambas | blob `8fbd76be7d0a0105404991cc28dab5a9980eaa22` |
 | `core/incident_v2_contract.py` | ambas | blob `95244f779d770ca5e0ff32d9bdceb51774fc62c3` |
 | `docs/project_memory/living/current_status.v1.json` | ambas | blob `9c27321951002665b6dc9550c35f3d52d043ab26` |
@@ -31,7 +45,7 @@ Se añaden pruebas sintéticas `tests/test_incident_receipts.py` y ambos archivo
 
 ## Diferencias detectadas y prioridades de integración
 
-1. **Incidentes, ahora:** Lab no dispone aún de una familia cerrada que admita únicamente recibos privados `incident-<32 hex>.json` bajo raíces registradas explícitamente. El parser no debe ser llamado desde HTTP con un `path` arbitrario ni sobre fuentes sin consentimiento. La siguiente entrega debe diseñar el registro seguro, límites, asociaciones persistentes y consumidor transaccional sin eludir `safe_ingestion`.
+1. **Incidentes:** la rama de Lab `dev/lab-incident-ingestion-20261031` añade la familia cerrada y el consumidor transaccional de metadatos privados en Observer. Siguen pendientes la ejecución de sus pruebas, el vínculo verificable de procedencia/vigencia, la reconciliación y la revisión de seguridad. El parser no debe ser llamado desde HTTP con un `path` arbitrario.
 2. **Estado de la factoría:** `docs/project_memory/living/current_status.v1.json` es una memoria declarativa histórica, no un gate ejecutado hoy. El futuro adaptador debe etiquetar fecha, rama, alcance y evidencias asociadas; nunca usar `repair_program.progress_percent` como salud global.
 3. **Gates de SynapSyS:** `scripts/run_full_package_gate.py` emite el contrato `synapsys.full_package_gate.v1` por stdout después de varias comprobaciones. Lab no debe ejecutarlo ni considerar un JSON aislado como resultado autenticado de la factoría; la lectura necesita procedencia y una fuente autorizada con persistencia de evidencia.
 4. **Recibos W1 / Node:** el éxito de `node --version` usa un registro de diario y un exportador privado independientes. Su estado `SUCCESS_EVIDENCE_CAPTURED_NOT_NATIVE_QUALIFICATION` no demuestra preparación React ni aceptación del producto.
