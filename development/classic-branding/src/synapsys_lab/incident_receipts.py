@@ -137,7 +137,9 @@ def project_incident_receipt(filename, raw, *, source_id):
         codes.add(exc.code if exc.code in {"SIZE_LIMIT", "JSON_DEPTH_LIMIT"} else "PARSE_ERROR")
         return finish()
 
-    version = {_CONTRACT_V1: "v1", _CONTRACT_V2: "v2"}.get(document.get("contract"))
+    contract = document.get("contract")
+    version = ({_CONTRACT_V1: "v1", _CONTRACT_V2: "v2"}.get(contract)
+               if type(contract) is str else None)
     if version is None:
         codes.add("UNSUPPORTED_CONTRACT")
         return finish()
