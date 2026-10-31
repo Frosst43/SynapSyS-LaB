@@ -38,7 +38,7 @@
     "source_mutations": "No create, write, permission change, rename, unlink or source deletion operation."
   },
   "allowlist": {
-    "families": ["synapsys", "engineer", "hyperia", "training", "validation", "external_audit", "observation_event", "factory_checks"],
+    "families": ["synapsys", "engineer", "hyperia", "training", "validation", "external_audit", "observation_event", "factory_checks", "incident_receipts"],
     "relative_components": "ASCII letters or digits first; then letters, digits, underscore, dot or hyphen; at most 128 characters each.",
     "documents": ["*.json", "*.jsonl"],
     "training_json": ["trainer_state.json"],
@@ -55,6 +55,16 @@
       "relative_directories": "Permitted only through the unchanged relative-component, depth, no-follow, device and root identity checks. Preserve the complete relative_path and source_id.",
       "other_names": "Every other basename is rejected, including arbitrary JSON/JSONL, evidence.txt, stdout.txt, stderr.txt, XML, security-receipt.json and other sidecars.",
       "unsupported_evidence": "Receipts, sidecars and unprovided evidence remain unavailable; their absence is never PASS."
+    },
+    "incident_receipts": {
+      "selection": "Explicit authenticated source registration only; no automatic SynapSyS root discovery.",
+      "precedence": "Closed basename pattern incident-[0-9a-f]{32}.json; no generic JSON/JSONL or text fallback.",
+      "maximum_file_bytes": 262144,
+      "relative_directories": "Existing descriptor-relative no-follow, same-device, safe name and depth checks apply.",
+      "data_handling": "One complete bounded opaque file per record; bytes are not interpreted or persisted by the reader.",
+      "consumer": "Only trusted application code may invoke incident_observer.consume_incident_receipts in the existing Observer transaction.",
+      "result": "Sanitized private report revisions with source UUID and hashed relative location; no complete receipt, path, traceback, process or evidence body is stored.",
+      "authority": "Outer-header and self-declared checksum validation only; source authentication and health status remain UNVERIFIED."
     }
   },
   "safe_byte_stream": {
@@ -80,6 +90,14 @@
       "budgets": "All existing limits remain. Oversize files are rejected before reading. Insufficient byte budget pauses the whole file before reading any of it; later cycles resume pending work without partial delivery or duplicate unchanged reads.",
       "storage": "Existing metadata-only observations and atomic cursors; no raw-byte persistence, public raw-byte result, new store, schema, callback or source API.",
       "authority": "Names, coherent reads, matching hashes and parser output confer no producer authentication, execution authority, global health or acceptance claim."
+    },
+    "incident_receipts": {
+      "format_hint": "incident_receipt_bytes",
+      "framing": "One opaque complete file, offset zero, length equals stat size, SHA256 of identical supplied bytes; reject files over 256 KiB before reading.",
+      "cursor": "Retain existing private metadata cursor and replay semantics; changed bytes produce a new sanitized Observer revision.",
+      "transaction": "Consumer projections, generic observations, cursors and minimal audit all commit together or all roll back.",
+      "limits": "Use existing process-wide cycle/minute quotas, entry, file and record limits and authenticated source registration.",
+      "non_claims": "A matching self-declared receipt digest is not a signature, producer proof, fresh diagnostic, health PASS or permission to run commands."
     }
   },
   "verification": {
@@ -100,6 +118,11 @@
       "acceptance_refs": ["acceptance-source01", "acceptance-source02", "acceptance-source03", "acceptance-source04", "acceptance-source05", "acceptance-source06"],
       "regression_scope": "Retain and run the native Lab regression suite, including tests/test_safe_ingestion.py and tests/test_factory_checks.py, without modifying existing tests.",
       "evidence_owner": "Only the trusted verifier may bind the four proposed artifacts to the staged snapshot and attest static-analysis, unit-test, integration-test and runtime-smoke outcomes. No installation, publication or resource qualification is asserted."
+    },
+    "incident_receipts": {
+      "execution_status": "NOT_EXECUTED",
+      "test_file": "tests/test_incident_observer.py",
+      "scope": "Synthetic authenticated file registration, idempotent and immutable history, private projection, rollback and quotas; not an executable product gate."
     }
   }
 }
