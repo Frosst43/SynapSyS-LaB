@@ -14,7 +14,15 @@ class ManifestTests(unittest.TestCase):
         product manifest test.
         """
         evidence = root / "docs" / "vm-validation"
+        # The verified candidate excludes this historical archive entirely.
+        # Its absence must not turn an otherwise clean product into a failure.
+        if not evidence.exists():
+            self.assertFalse(evidence.is_symlink())
+            return set()
+        self.assertTrue(evidence.is_dir())
+        self.assertFalse(evidence.is_symlink())
         checksum_file = evidence / "SHA256SUMS"
+        self.assertFalse(checksum_file.is_symlink())
         paths = {"docs/vm-validation/SHA256SUMS"}
         lines = checksum_file.read_text(encoding="utf-8").splitlines()
         self.assertTrue(lines, "historical VM evidence inventory is empty")
@@ -27,7 +35,9 @@ class ManifestTests(unittest.TestCase):
             self.assertNotIn("..", member.parts)
             self.assertNotIn(".", member.parts)
             self.assertEqual(member.as_posix(), relative)
-            name = (evidence / member).relative_to(root).as_posix()
+            member_path = evidence / member
+            self.assertFalse(member_path.is_symlink())
+            name = member_path.relative_to(root).as_posix()
             self.assertNotIn(name, paths, "duplicate historical VM evidence")
             paths.add(name)
 
