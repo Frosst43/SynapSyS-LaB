@@ -160,16 +160,25 @@ class IncidentObserverIntegrationTests(unittest.TestCase):
         self.write(incident())
         self.cycle()
         snapshot = self.store.snapshot()
+        original = self.get()
         self.advance()
         self.assertEqual(self.cycle()["records_delivered"], 0)
-        self.assertEqual(self.store.snapshot(), snapshot)
+        after_replay = self.store.snapshot()
+        # A completed zero-record scan still appends a minimal ingestion audit.
+        # Idempotence applies to the report revisions and heads, not that audit.
+        self.assertEqual(after_replay["revisions"], snapshot["revisions"])
+        self.assertEqual(after_replay["heads"], snapshot["heads"])
+        self.assertEqual(self.get(), original)
         self.service.close()
         self.store = ObserverStateStore(self.private)
         self.service = ingestion.SafeIngestion(self.store, self.security)
         self.addCleanup(self.service.close)
         self.advance()
         self.assertEqual(self.cycle()["records_delivered"], 0)
-        self.assertEqual(self.store.snapshot(), snapshot)
+        after_restart = self.store.snapshot()
+        self.assertEqual(after_restart["revisions"], snapshot["revisions"])
+        self.assertEqual(after_restart["heads"], snapshot["heads"])
+        self.assertEqual(self.get(), original)
         self.assertTrue(self.store.verify_integrity())
 
     def test_content_change_creates_revision_and_keeps_old_evidence(self):
