@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+  <title>SynapSyS-Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido</a>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Aplicación local</p>
+      <h1><span class="product-logo" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><title>SynapSyS — S clásica</title><rect width="256" height="256" rx="48" fill="#0b1219"/><rect x="13" y="13" width="230" height="230" rx="38" fill="none" stroke="#c9ad72" stroke-width="2"/><g fill="#eee8d9" transform="translate(57.5661 177.9753) scale(0.137673 -0.137673)"><path transform="translate(0 0)" d="M413 -92Q315 -92 233.5 -63.0Q152 -34 102.0 22.5Q52 79 47 162Q45 196 58.0 237.0Q71 278 94.5 318.5Q118 359 150.5 391.5Q183 424 220 441Q223 443 229.5 444.0Q236 445 239 445Q245 445 245 442Q245 437 230 426Q188 393 161 350Q133 307 119.0 258.0Q105 209 105 159Q105 100 130.5 57.5Q156 15 199.0 -12.5Q242 -40 297.0 -53.0Q352 -66 412 -66Q479 -66 544.5 -51.0Q610 -36 664 -8Q747 36 795.5 101.0Q844 166 844 230Q844 264 829.5 295.0Q815 326 783 351Q759 370 724.5 387.0Q690 404 651.5 420.0Q613 436 576.0 452.5Q539 469 511 488Q471 515 452.5 546.0Q434 577 434 608Q434 645 455.5 680.0Q477 715 514.5 743.5Q552 772 599 788Q640 802 688.5 810.0Q737 818 784 818Q823 818 858.5 812.5Q894 807 921 793Q955 777 973.0 750.5Q991 724 991 695Q991 655 955 625Q942 615 926.0 606.5Q910 598 888 592Q884 591 879 591Q867 591 867 598Q867 602 873.5 606.5Q880 611 893 612Q923 616 938.5 635.0Q954 654 954 679Q954 705 936.5 730.5Q919 756 883.0 773.5Q847 791 791 791Q759 791 720.5 784.0Q682 777 637 761Q582 742 545.5 705.0Q509 668 509 626Q509 600 526.5 573.5Q544 547 583 523Q616 503 658.0 483.5Q700 464 743.0 444.5Q786 425 821 403Q876 369 900.0 330.0Q924 291 924 250Q924 202 895.5 153.5Q867 105 821.0 62.5Q775 20 720 -13Q656 -51 575.5 -71.5Q495 -92 413 -92Z"/></g></svg></span><span id="product-name">SynapSyS-Lab</span></h1>
+      <p class="subtitle">Estado privado versionado y actualizaciones controladas</p>
+    </div>
+    <div class="version-block">
+      <span>Versión instalada</span>
+      <strong id="installed-version">Cargando…</strong>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section aria-labelledby="status-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Resumen local</p>
+          <h2 id="status-heading">Estado del sistema</h2>
+        </div>
+        <button id="refresh-status" class="secondary-button" type="button">Actualizar estado</button>
+      </div>
+
+      <div class="status-grid">
+        <article class="status-card">
+          <h3>Salud</h3>
+          <p id="health-status" class="metric">Cargando…</p>
+          <p>Base de datos: <span id="database-health">—</span></p>
+        </article>
+        <article class="status-card">
+          <h3>Esquema privado</h3>
+          <p id="schema-version" class="metric">—</p>
+          <p>versión actual</p>
+        </article>
+        <article class="status-card">
+          <h3>Migraciones aplicadas</h3>
+          <p id="applied-count" class="metric">—</p>
+          <p id="latest-migration">Ninguna registrada</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="update-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Flujo explícito</p>
+          <h2 id="update-heading">Actualización controlada</h2>
+        </div>
+      </div>
+
+      <div class="update-layout">
+        <form id="preflight-form" class="panel">
+          <label for="migration-id">Plan incluido en la aplicación</label>
+          <select id="migration-id" name="migration_id">
+            <option value="foundation-v1-to-v2">Foundation: esquema 1 → 2</option>
+            <option value="invalid-schema-jump-v1-to-v3">Prueba de rechazo: esquema 1 → 3</option>
+          </select>
+          <p class="field-help">El preflight sólo inspecciona el estado. No modifica la base de datos.</p>
+          <button id="start-preflight" class="primary-button" type="submit">Iniciar preflight</button>
+        </form>
+
+        <article id="preflight-review" class="panel review-panel" aria-labelledby="review-heading">
+          <h3 id="review-heading">Revisión del preflight</h3>
+          <p id="review-placeholder">Inicia un preflight para revisar el plan antes de confirmarlo.</p>
+          <dl id="review-details" hidden>
+            <div><dt>Resultado</dt><dd id="review-outcome">—</dd></div>
+            <div><dt>Migración</dt><dd id="review-migration">—</dd></div>
+            <div><dt>Identidad del plan</dt><dd><code id="review-identity">—</code></dd></div>
+            <div><dt>Transición</dt><dd id="review-transition">—</dd></div>
+            <div><dt>Registros preservados</dt><dd id="review-preserved">—</dd></div>
+          </dl>
+          <div id="diagnostic-region" hidden>
+            <h4>Diagnósticos</h4>
+            <ul id="diagnostic-list"></ul>
+          </div>
+          <button id="confirm-update" class="danger-button" type="button" disabled>Confirmar plan revisado</button>
+          <p id="confirmation-help" class="field-help">La confirmación se habilita únicamente después de revisar un preflight permitido.</p>
+        </article>
+      </div>
+
+      <div id="update-outcome" class="outcome" role="status" aria-live="polite" aria-atomic="true">Sin operaciones pendientes.</div>
+    </section>
+
+    <section aria-labelledby="audit-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Registro privado</p>
+          <h2 id="audit-heading">Eventos de auditoría</h2>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Evento</th>
+              <th scope="col">Migración</th>
+              <th scope="col">Detalle</th>
+            </tr>
+          </thead>
+          <tbody id="audit-events">
+            <tr><td colspan="4">Cargando eventos…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Interfaz incluida en el paquete local. Todas las solicitudes usan el mismo origen de loopback.</p>
+  </footer>
+</body>
+</html>

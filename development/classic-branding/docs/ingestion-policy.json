@@ -1,0 +1,105 @@
+{
+  "contract": "synapsys_lab_ingestion_policy.v1",
+  "policy_id": "observer-source-read",
+  "policy_version": "1",
+  "resource_qualification": "PROPOSED_DEFAULT_PENDING_QUALIFICATION",
+  "limits": {
+    "file_bytes": 1048576,
+    "line_bytes": 65536,
+    "filesystem_depth": 8,
+    "json_depth": 20,
+    "files_per_cycle": 128,
+    "entries_per_cycle": 256,
+    "bytes_per_cycle": 4194304,
+    "bytes_per_minute": 16777216,
+    "poll_seconds": 5,
+    "records_per_cycle": 100
+  },
+  "limit_semantics": {
+    "filesystem_depth": "Relative components including the file leaf; registered root is depth zero.",
+    "json_depth": "Container nesting; root object is depth one; string contents do not add depth.",
+    "line_bytes": "Complete UTF-8 JSONL frame including LF and optional CR.",
+    "directory_entries": "Count every yielded name including rejected names; retain bounded directory iterators between cycles.",
+    "file_examination": "Count regular and rejected non-directory entries; rejected unsafe names also debit the file quota.",
+    "bytes": "All source pread bytes, including continuity anchors, malformed input and discarded incoherent reads, share the process-wide budget.",
+    "minute": "Sliding 60-second monotonic window shared across roots and service instances.",
+    "concurrency": "One nonblocking process-wide ingestion lock; saturation returns PAUSED with a diagnostic.",
+    "pending": "Conservative WORK_PENDING until enumeration exhaustion is known; no automatic history deletion."
+  },
+  "source_registration": {
+    "authorization": "Installation-local session and CSRF revalidated before source access; enclosing host retains exact Host and Origin checks.",
+    "observer_migration": "Never automatic; use the preceding private-state work order's separately authorized bootstrap.",
+    "identity": "Fresh UUID per explicit registration plus pinned device/inode identity; never derived solely from a path string.",
+    "path_storage": "Absolute operator-supplied root retained only in private source documents; public projection exposes alias and UUID.",
+    "forbidden_roots": ["filesystem root", "operator home itself", "proc", "sys", "dev", "run", "private-state ancestors and descendants", "secret directories"],
+    "symlinks": "Rejected in every traversed root and relative directory component.",
+    "cross_device_descendants": "Rejected.",
+    "special_files_and_hardlinks": "Rejected before source reading.",
+    "source_mutations": "No create, write, permission change, rename, unlink or source deletion operation."
+  },
+  "allowlist": {
+    "families": ["synapsys", "engineer", "hyperia", "training", "validation", "external_audit", "observation_event", "factory_checks"],
+    "relative_components": "ASCII letters or digits first; then letters, digits, underscore, dot or hyphen; at most 128 characters each.",
+    "documents": ["*.json", "*.jsonl"],
+    "training_json": ["trainer_state.json"],
+    "evidence_text_names": ["evidence.txt", "stdout.txt", "stderr.txt"],
+    "exclusions": ["hidden entries", "secrets and credentials", "Git metadata", "keys and certificates", "databases", "binaries", "weights", "caches"],
+    "authority": "A suffix permits bounded byte validation only. It does not recognize a producer contract or confer an execution state. Exact format recognition belongs to the dependent adapter order.",
+    "references": "Never followed automatically. A consumer may match a declared hash only against evidence bytes already supplied by an authorized bounded cycle; unavailable evidence must remain unavailable.",
+    "generic_rule_families": ["synapsys", "engineer", "hyperia", "training", "validation", "external_audit", "observation_event"],
+    "factory_checks": {
+      "selection": "Explicit family selection at authenticated registration; existing registrations retain their original family semantics.",
+      "precedence": "Closed case-sensitive basename allowlist evaluated before all generic document and evidence-text rules; no fallback.",
+      "report_names": ["factory-gates-result.json", "factory-gates-failure.json"],
+      "log_names": ["doctor.log", "source_policy.log", "contract_registry.log", "dependency_lock.log", "sbom.log", "test_authority.log", "collection.log", "regression.log", "api_smoke.log", "security.log", "package.log"],
+      "relative_directories": "Permitted only through the unchanged relative-component, depth, no-follow, device and root identity checks. Preserve the complete relative_path and source_id.",
+      "other_names": "Every other basename is rejected, including arbitrary JSON/JSONL, evidence.txt, stdout.txt, stderr.txt, XML, security-receipt.json and other sidecars.",
+      "unsupported_evidence": "Receipts, sidecars and unprovided evidence remain unavailable; their absence is never PASS."
+    }
+  },
+  "safe_byte_stream": {
+    "record_type": "synapsys_lab.safe_ingestion.SourceBytes",
+    "fields": ["source_id", "source_alias", "source_family", "relative_path", "device", "inode", "file_length", "offset", "content", "sha256", "observed_at", "mtime_ns", "ctime_ns", "coherence", "format_hint", "diagnostics"],
+    "filesystem_authority": false,
+    "hash_semantics": "SHA256 of exactly the supplied frame bytes; not a fabricated complete-file digest for a partial read.",
+    "coherence": "Descriptor and named identity checks before reads and metadata checks after reads; uncertain reads are discarded and retried within later bounded cycles.",
+    "json": "Strict UTF-8, object root, pre-decoder depth bound, duplicate-key rejection, finite numbers including exponent overflow, and rejection of lone escaped surrogates.",
+    "jsonl": "LF-delimited frames only; incomplete tail is UNKNOWN and never delivered. No terminal state is inferred from silence or filesystem timestamps.",
+    "cursor": "Private per-source/path cursor with device/inode, length, timestamps, complete-frame offset and up to 64-byte continuity-anchor hash. Raw tail bytes are not persisted.",
+    "discontinuity": "Rotation, observed truncation, same-size rewriting or changed anchor produces an explicit discontinuity and a bounded restart; this does not certify producer continuity.",
+    "delivery": "Trusted consume(transaction, records) persists canonical data in the same Observer transaction as observations, cursors and ingestion audit. Consumer failure rolls back all these changes.",
+    "restart": "Directory enumeration restarts explicitly; committed file cursors survive. Adapter/domain identities must deduplicate replay after rotation.",
+    "http": "This order provides an authenticated internal ingestion service and introduces no raw-source HTTP route. Dependent domain integration uses the existing host's Host/Origin/session/CSRF boundary and must not serialize source byte records or private source paths to the browser.",
+    "factory_checks": {
+      "report_format_hint": "factory_report_bytes",
+      "log_format_hint": "factory_log_bytes",
+      "framing": "One bounded opaque whole-file record, including empty files; offset is zero, length equals file_length, and sha256 hashes exactly the supplied bytes.",
+      "decoding": "No JSON interpretation, UTF-8 requirement or line framing for this family. Malformed report JSON and arbitrary log bytes are delivered unchanged after coherent safe reads.",
+      "parser_dependency": "Trusted application code may pass a report basename, supplied content and source_id to the unchanged factory_checks.parse_factory_report library. Parsing opens no files and its evidence_status remains UNVERIFIED.",
+      "references_and_commands": "Never followed or executed. No report/log binding or aggregation is added.",
+      "budgets": "All existing limits remain. Oversize files are rejected before reading. Insufficient byte budget pauses the whole file before reading any of it; later cycles resume pending work without partial delivery or duplicate unchanged reads.",
+      "storage": "Existing metadata-only observations and atomic cursors; no raw-byte persistence, public raw-byte result, new store, schema, callback or source API.",
+      "authority": "Names, coherent reads, matching hashes and parser output confer no producer authentication, execution authority, global health or acceptance claim."
+    }
+  },
+  "verification": {
+    "execution_status": "NOT_EXECUTED",
+    "candidate_sha256": null,
+    "candidate_identity_owner": "trusted materialization and verification runtime",
+    "test_file": "tests/test_safe_ingestion.py",
+    "required_profiles": ["shared.artifact-manifest.v1", "python.static-analysis.v1", "python.unit-tests.v1", "python.integration-tests.v1", "python.runtime-smoke.v1"],
+    "acceptance_refs": ["acceptance-a05", "acceptance-a06", "acceptance-a07", "acceptance-a08", "acceptance-a18", "acceptance-a19", "acceptance-a20", "acceptance-a21", "acceptance-a22", "acceptance-a23", "acceptance-a24", "acceptance-a25", "acceptance-a26", "acceptance-a27", "acceptance-a28", "acceptance-a29"],
+    "fixture_identity": "Runtime hashes the generated synthetic corpus and records its identities with the candidate and environment.",
+    "source_inventory": "Compare static content hashes, file types and permission bits; record access times separately.",
+    "active_source_attribution": "Separate synthetic producer PID from Lab PID. Preserve OS-level open/read/write/rename/unlink traces for Lab and producer; Python wrappers supplement but do not replace the runtime trace.",
+    "runtime_isolation": "Trusted runtime supplies a GPU-unavailable environment and denies external network access; records process sockets, devices, loaded libraries and child-process events during ingestion.",
+    "limitations": "The tests propose assertions and Python instrumentation, not observed syscall evidence. Browser networking remains owned by browser acceptance. A31 real-training qualification remains NOT_EXECUTED.",
+    "factory_checks": {
+      "execution_status": "NOT_EXECUTED",
+      "test_file": "tests/test_factory_source.py",
+      "acceptance_refs": ["acceptance-source01", "acceptance-source02", "acceptance-source03", "acceptance-source04", "acceptance-source05", "acceptance-source06"],
+      "regression_scope": "Retain and run the native Lab regression suite, including tests/test_safe_ingestion.py and tests/test_factory_checks.py, without modifying existing tests.",
+      "evidence_owner": "Only the trusted verifier may bind the four proposed artifacts to the staged snapshot and attest static-analysis, unit-test, integration-test and runtime-smoke outcomes. No installation, publication or resource qualification is asserted."
+    }
+  }
+}

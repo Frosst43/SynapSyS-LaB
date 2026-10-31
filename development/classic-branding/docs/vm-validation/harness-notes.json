@@ -1,0 +1,25 @@
+{
+  "product_code_changed_during_validation": false,
+  "harness_corrections": [
+    {
+      "issue": "New isolated network namespace initially had loopback down",
+      "fix": "Bring up lo before running HTTP tests; external connectivity remains absent",
+      "product_failure": false
+    },
+    {
+      "issue": "Extra assertion incorrectly expected each private record schema marker to become 2",
+      "fix": "Follow the packaged migration contract: database marker becomes 2; private records are preserved exactly",
+      "product_failure": false
+    },
+    {
+      "issue": "A stopped transient systemd unit was collected before a separate start",
+      "fix": "Recreate transient QA services through the idempotent setup helper",
+      "product_failure": false
+    },
+    {
+      "issue": "Desktop opener first invoked over SSH without the graphical session environment",
+      "fix": "Run the desktop entry command in the actual Plasma terminal; Firefox opens successfully",
+      "product_failure": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "user": "tester",
+  "launch_command": "synapsys-open lab",
+  "context": "actual Plasma terminal session",
+  "user_service": "active",
+  "API_health": "ok",
+  "UI_visible_in_Firefox": true,
+  "dataset": "Separate default user state, schema 1, no migrations; isolated labqa fixture is schema 2."
+}

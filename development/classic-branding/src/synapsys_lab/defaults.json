@@ -1,0 +1,7 @@
+{
+  "bind_host": "127.0.0.1",
+  "port": 8765,
+  "data_directory": "synapsys-lab",
+  "database_filename": "private-state.sqlite3",
+  "status_api_version": "1"
+}

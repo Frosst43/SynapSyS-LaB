@@ -1,0 +1,11 @@
+tar: setup.sh: time stamp 2026-09-12 22:55:43 is 0.170079509 s in the future
+tar: synapsys_lab-0.0.0-py3-none-any.whl: time stamp 2026-09-12 22:55:43 is 0.165530118 s in the future
+synapsys_lab-0.0.0-py3-none-any.whl: OK
+Processing ./synapsys_lab-0.0.0-py3-none-any.whl
+Installing collected packages: synapsys-lab
+  Attempting uninstall: synapsys-lab
+    Found existing installation: synapsys-lab 0.0.0
+    Uninstalling synapsys-lab-0.0.0:
+      Successfully uninstalled synapsys-lab-0.0.0
+Successfully installed synapsys-lab-0.0.0
+No broken requirements found.

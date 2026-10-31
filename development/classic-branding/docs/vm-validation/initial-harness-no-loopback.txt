@@ -1,0 +1,440 @@
+test_configuration_is_loopback_and_state_location_is_stable (test_foundation.FoundationTests.test_configuration_is_loopback_and_state_location_is_stable) ... ok
+test_database_and_application_directory_symlinks_are_rejected (test_foundation.FoundationTests.test_database_and_application_directory_symlinks_are_rejected) ... ok
+test_initialization_is_deterministic_and_preserves_private_records (test_foundation.FoundationTests.test_initialization_is_deterministic_and_preserves_private_records) ... ok
+test_schema_contains_only_foundation_entities (test_foundation.FoundationTests.test_schema_contains_only_foundation_entities) ... ok
+test_unsupported_existing_schema_is_rejected_without_change (test_foundation.FoundationTests.test_unsupported_existing_schema_is_rejected_without_change) ... ok
+test_non_loopback_host_header_is_rejected (test_host.HostTests.test_non_loopback_host_header_is_rejected) ... ERROR
+test_server_binds_only_to_loopback_and_reports_required_status (test_host.HostTests.test_server_binds_only_to_loopback_and_reports_required_status) ... ERROR
+test_web_root_has_explicit_foundation_diagnostic (test_host.HostTests.test_web_root_has_explicit_foundation_diagnostic) ... ERROR
+test_invalid_packaged_plan_is_rejected_without_persistence (test_update_api.UpdateAPITests.test_invalid_packaged_plan_is_rejected_without_persistence) ... ERROR
+test_local_database_errors_return_controlled_json_without_mutation (test_update_api.UpdateAPITests.test_local_database_errors_return_controlled_json_without_mutation) ... 
+  test_local_database_errors_return_controlled_json_without_mutation (test_update_api.UpdateAPITests.test_local_database_errors_return_controlled_json_without_mutation) (method='preflight_update') ... ERROR
+  test_local_database_errors_return_controlled_json_without_mutation (test_update_api.UpdateAPITests.test_local_database_errors_return_controlled_json_without_mutation) (method='confirm_update') ... ERROR
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65f8b80>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65f8d60>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65f8e50>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65f93f0>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65f98a0>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65f9990>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65fa2f0>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cc400>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65fa020>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cc4f0>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cd990>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cdb70>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cde40>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cea70>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cef20>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cf3d0>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cf4c0>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cf5b0>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:522: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb9b65cfb50>
+  def format_frame_summary(self, frame_summary, **kwargs):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_two_step_contract_requires_exact_reviewed_identity (test_update_api.UpdateAPITests.test_two_step_contract_requires_exact_reviewed_identity) ... ERROR
+test_update_endpoints_reject_non_loopback_host_and_extra_input (test_update_api.UpdateAPITests.test_update_endpoints_reject_non_loopback_host_and_extra_input) ... ERROR
+test_audit_failure_rolls_back_state_history_and_metadata (test_updates.UpdateEngineTests.test_audit_failure_rolls_back_state_history_and_metadata) ... ok
+test_invalid_plan_and_wrong_identity_leave_database_unchanged (test_updates.UpdateEngineTests.test_invalid_plan_and_wrong_identity_leave_database_unchanged) ... ok
+test_plan_identity_is_stable_and_registry_is_closed (test_updates.UpdateEngineTests.test_plan_identity_is_stable_and_registry_is_closed) ... ok
+test_preflight_is_read_only_and_valid_confirmation_is_atomic (test_updates.UpdateEngineTests.test_preflight_is_read_only_and_valid_confirmation_is_atomic) ... ok
+test_repeated_confirmation_is_idempotent (test_updates.UpdateEngineTests.test_repeated_confirmation_is_idempotent) ... ok
+test_reused_migration_id_with_different_plan_identity_fails_closed (test_updates.UpdateEngineTests.test_reused_migration_id_with_different_plan_identity_fails_closed) ... ok
+test_stale_confirmation_does_not_mutate_state (test_updates.UpdateEngineTests.test_stale_confirmation_does_not_mutate_state) ... ok
+
+======================================================================
+ERROR: test_non_loopback_host_header_is_rejected (test_host.HostTests.test_non_loopback_host_header_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_host.py", line 54, in test_non_loopback_host_header_is_rejected
+    status, payload = self.request("/api/v1/status", "example.invalid")
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/synapsys-lab-qa/unit/test_host.py", line 32, in request
+    connection.request("GET", path, headers={"Host": host})
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+======================================================================
+ERROR: test_server_binds_only_to_loopback_and_reports_required_status (test_host.HostTests.test_server_binds_only_to_loopback_and_reports_required_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_host.py", line 40, in test_server_binds_only_to_loopback_and_reports_required_status
+    status, payload = self.request(
+                      ~~~~~~~~~~~~^
+        "/api/v1/status",
+        ^^^^^^^^^^^^^^^^^
+        f"127.0.0.1:{self.port}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/var/tmp/synapsys-lab-qa/unit/test_host.py", line 32, in request
+    connection.request("GET", path, headers={"Host": host})
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+======================================================================
+ERROR: test_web_root_has_explicit_foundation_diagnostic (test_host.HostTests.test_web_root_has_explicit_foundation_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_host.py", line 59, in test_web_root_has_explicit_foundation_diagnostic
+    status, payload = self.request("/", f"localhost:{self.port}")
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/synapsys-lab-qa/unit/test_host.py", line 32, in request
+    connection.request("GET", path, headers={"Host": host})
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+======================================================================
+ERROR: test_invalid_packaged_plan_is_rejected_without_persistence (test_update_api.UpdateAPITests.test_invalid_packaged_plan_is_rejected_without_persistence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 97, in test_invalid_packaged_plan_is_rejected_without_persistence
+    status, payload = self.post(
+                      ~~~~~~~~~^
+        "/api/v1/updates/preflight",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"migration_id": "invalid-schema-jump-v1-to-v3"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 36, in post
+    connection.request(
+    ~~~~~~~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+======================================================================
+ERROR: test_local_database_errors_return_controlled_json_without_mutation (test_update_api.UpdateAPITests.test_local_database_errors_return_controlled_json_without_mutation) (method='preflight_update')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 146, in test_local_database_errors_return_controlled_json_without_mutation
+    status, payload = self.post(path, request)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 36, in post
+    connection.request(
+    ~~~~~~~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+======================================================================
+ERROR: test_local_database_errors_return_controlled_json_without_mutation (test_update_api.UpdateAPITests.test_local_database_errors_return_controlled_json_without_mutation) (method='confirm_update')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 146, in test_local_database_errors_return_controlled_json_without_mutation
+    status, payload = self.post(path, request)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 36, in post
+    connection.request(
+    ~~~~~~~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+======================================================================
+ERROR: test_two_step_contract_requires_exact_reviewed_identity (test_update_api.UpdateAPITests.test_two_step_contract_requires_exact_reviewed_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 52, in test_two_step_contract_requires_exact_reviewed_identity
+    status, preflight = self.post(
+                        ~~~~~~~~~^
+        "/api/v1/updates/preflight",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"migration_id": "foundation-v1-to-v2"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 36, in post
+    connection.request(
+    ~~~~~~~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+======================================================================
+ERROR: test_update_endpoints_reject_non_loopback_host_and_extra_input (test_update_api.UpdateAPITests.test_update_endpoints_reject_non_loopback_host_and_extra_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 107, in test_update_endpoints_reject_non_loopback_host_and_extra_input
+    status, payload = self.post(
+                      ~~~~~~~~~^
+        "/api/v1/updates/preflight",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"migration_id": "foundation-v1-to-v2"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        host="example.invalid",
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/var/tmp/synapsys-lab-qa/unit/test_update_api.py", line 36, in post
+    connection.request(
+    ~~~~~~~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+OSError: [Errno 101] Network is unreachable
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.538s
+
+FAILED (errors=8)

@@ -1,0 +1,43 @@
+{
+  "private_state": [
+    [
+      "vm-preserved-record",
+      1,
+      "{\"text\":\"registro ficticio de comprobaci\u00f3n\",\"value\":7}",
+      "2026-09-12T00:00:00Z"
+    ]
+  ],
+  "migration_history": [
+    [
+      "foundation-v1-to-v2",
+      "7d91b0de4fc620b43eea99cc821cbaaade0c701f1c45a0a72d5c98d8faa03417",
+      1,
+      2,
+      "applied",
+      "2026-09-12T20:58:28Z"
+    ]
+  ],
+  "audit_events": [
+    [
+      1,
+      "migration_applied",
+      "foundation-v1-to-v2",
+      "2026-09-12T20:58:28Z",
+      "{\"from_schema_version\":1,\"plan_identity\":\"7d91b0de4fc620b43eea99cc821cbaaade0c701f1c45a0a72d5c98d8faa03417\",\"preserved_record_count\":1,\"to_schema_version\":2}"
+    ]
+  ],
+  "app_metadata": [
+    [
+      "private_schema_version",
+      "2"
+    ],
+    [
+      "product_name",
+      "SynapSyS-Lab"
+    ],
+    [
+      "foundation_level",
+      "v0.0-safe-update"
+    ]
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "contract": "synapsys_lab_manual_vm_validation.v1",
+  "status": "FUNCTIONAL_CHECKS_PASSED_WITH_OPEN_FINDING",
+  "date": "2026-09-12",
+  "wheel": {
+    "filename": "synapsys_lab-0.0.0-py3-none-any.whl",
+    "sha256": "adc57405125be1a56d50b84dfc762a24b6938bddf51fda61e974d669f124435d",
+    "same_as_verified_USB_payload": true
+  },
+  "environment": {
+    "kernel": "6.12.107-synapsys1-amd64",
+    "os_release": "NAME=\"SynapSyS OS\"\nPRETTY_NAME=\"SynapSyS OS 0.1.1\"\nID=synapsys\nID_LIKE=debian\nVERSION_ID=\"0.1.1\"\nVERSION=\"0.1.1 (foundation)\"\nVERSION_CODENAME=foundation\nDEBIAN_CODENAME=trixie\n",
+    "root": "/dev/vda2 ext4",
+    "boot_id_before": "335184bc-5641-47b8-9faa-759641e02f71",
+    "architecture": "x86_64",
+    "source_checkout_present": false,
+    "boot_id_after": "14a6a013-6854-407a-8e87-4896db0cea20"
+  },
+  "checks": {
+    "offline_wheel_install": "PASS",
+    "installed_package_matches_wheel": "13 package files PASS",
+    "installed_runtime_tests": "19 PASS",
+    "Firefox_ESR_140_15_UI": "PASS",
+    "private_records_preserved_exactly": "PASS",
+    "idempotence": "PASS",
+    "invalid_plan_and_wrong_identity_rejection": "PASS",
+    "audit_no_duplicate_events": "PASS",
+    "service_restart_persistence": "PASS",
+    "full_VM_reboot_persistence": "PASS",
+    "source_and_factory_unavailable_to_app": "PASS",
+    "loopback_only_network_namespace": "PASS",
+    "desktop_launcher": "PASS"
+  },
+  "source_tests_previously_run": {
+    "python": 34,
+    "web": 7,
+    "Ubuntu_24_04_offline_package": "PASS"
+  },
+  "product_fixes_during_this_verification": [],
+  "authority": {
+    "evidence_only": true,
+    "publication_performed": false,
+    "human_review_pending": true,
+    "new_formal_H03_v2_for_this_wheel": "NOT_GENERATED_IN_THIS_VM_RUN"
+  },
+  "limitations": [
+    "Synthetic foundation migration and fictional data; not every future Lab feature.",
+    "Original H-03 v2 evidence belongs to the previous wheel hash, not this visual derivative.",
+    "No claim of physical laptop validation."
+  ],
+  "findings": [
+    {
+      "id": "LAB-VM-01",
+      "status": "CONFIRMED_OPEN",
+      "severity": "medium",
+      "summary": "SQLite connections in initialize/snapshot/preflight are not explicitly closed; cleanup depends on GC. _connect also needs cleanup when schema validation raises.",
+      "reproduction": "With GC disabled, 20 status calls leave 20 open DB descriptors; collection releases them and reports 20 ResourceWarnings.",
+      "data_loss_observed": false,
+      "fix_applied": false,
+      "evidence": "sqlite-resource-probe.json"
+    }
+  ]
+}

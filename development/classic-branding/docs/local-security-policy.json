@@ -1,0 +1,88 @@
+{
+  "contract": "synapsys_lab_local_security_policy.v1",
+  "policy_version": "1",
+  "bind_host": "127.0.0.1",
+  "host_validation": "exact IPv4 address and actual listener port; no aliases or forwarded headers",
+  "origin_validation": "exact http origin for every non-GET operational request, including login",
+  "public_availability": {"method": "GET", "path": "/healthz", "body": {"status": "ok"}},
+  "access_bootstrap": {
+    "page": "/access",
+    "login": "/api/v1/session/login",
+    "private_data_exposed": false,
+    "challenge_ttl_seconds": 300,
+    "challenge_cookie": "synapsys_lab_access",
+    "csrf": "installation-authenticated challenge bound to an HttpOnly SameSite=Strict cookie",
+    "accepted_content_types": ["application/json", "application/x-www-form-urlencoded"],
+    "json_fields": ["access_code"],
+    "form_fields": ["access_code", "csrf_token"],
+    "json_csrf_header": "X-CSRF-Token",
+    "form_success": "303 to /",
+    "json_success_fields": ["api_version", "csrf_token", "expires_at"]
+  },
+  "session": {
+    "ttl_seconds": 28800,
+    "maximum_sessions": 32,
+    "cookie": "synapsys_lab_session",
+    "cookie_attributes": ["HttpOnly", "SameSite=Strict", "Path=/"],
+    "secure_attribute": "not set on the fixed plain-HTTP loopback origin",
+    "token_entropy_bits": 256,
+    "database_token_representation": "installation-keyed HMAC-SHA256",
+    "csrf_header": "X-CSRF-Token",
+    "session_endpoint": "/api/v1/session",
+    "logout_endpoint": "/api/v1/session/logout",
+    "restart_behavior": "all sessions revoked; installation access code retained"
+  },
+  "private_storage": {
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "credential_file": "installation-secret",
+    "security_database": "local-security.sqlite3",
+    "schema_version": 1,
+    "foundation_tables_modified": false,
+    "observer_bootstrap_automatic": false,
+    "installation_credential_output_command": "synapsys-lab access-code",
+    "credential_output_during_serve": false
+  },
+  "audit": {
+    "security_events": ["startup", "shutdown", "authorization", "authorization_rejected", "private_change", "capability_forbidden"],
+    "session_mutations_atomic_with_audit": true,
+    "append_only": true,
+    "payload": "closed event/reason codes, sequence, timestamp, previous hash, event hash",
+    "credentials_headers_paths_or_bodies_retained": false,
+    "foundation_migration_audit": "existing Foundation transaction and assertions preserved",
+    "external_certification": false
+  },
+  "limits": {
+    "request_bytes": 4096,
+    "response_bytes": 1048576,
+    "audit_page_items": 100,
+    "socket_timeout_seconds": 5,
+    "simultaneous_requests": 1,
+    "login_attempts_per_minute": 10
+  },
+  "capabilities": {
+    "controlled_execution": "DISABLED",
+    "external_write": "DISABLED",
+    "training_control": "DISABLED",
+    "advanced_comparison": "DISABLED",
+    "dataset_diagnostics": "DISABLED",
+    "mobile_access": "DISABLED"
+  },
+  "integration": {
+    "source_endpoints": "none in this order",
+    "source_authority": "none",
+    "foundation_update": "session, exact Host/Origin and CSRF before body dispatch; consistent private backup before valid confirmation",
+    "operational_assets": "authenticated, original bundle bytes retained",
+    "browser_client_followup": "the dependent web UI order consumes /api/v1/session and adds X-CSRF-Token to its actions",
+    "private_audit_api": "GET only; no editing or deletion"
+  },
+  "verification": {
+    "execution_status": "NOT_EXECUTED",
+    "test_file": "tests/test_local_security.py",
+    "legacy_client_fixture": "tests/security_client.py",
+    "required_profiles": ["python.static-analysis.v1", "python.unit-tests.v1", "python.integration-tests.v1", "python.runtime-smoke.v1", "shared.artifact-manifest.v1"],
+    "candidate_hash": null,
+    "candidate_hash_owner": "trusted materialization runtime",
+    "real_training_qualification": "NOT_EXECUTED"
+  }
+}

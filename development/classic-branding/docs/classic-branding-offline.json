@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "wheel_sha256": "adc57405125be1a56d50b84dfc762a24b6938bddf51fda61e974d669f124435d",
+  "platform": "Ubuntu 24.04 / Python 3.12",
+  "network": "none",
+  "source_mounted": false,
+  "factory_mounted": false,
+  "offline_install": true,
+  "packaged_logo_served": true,
+  "app_status": {
+    "api_version": "1",
+    "audit_events": [],
+    "health": {
+      "database": "ok",
+      "status": "ok"
+    },
+    "identity": {
+      "name": "SynapSyS-Lab"
+    },
+    "installed_version": "0.0.0",
+    "migration_status": {
+      "applied_count": 0,
+      "latest": null,
+      "schema_version": 1
+    }
+  }
+}

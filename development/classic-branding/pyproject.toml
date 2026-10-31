@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapsys-lab"
+version = "0.0.0"
+description = "Offline loopback foundation for versioned private state"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+synapsys-lab = "synapsys_lab.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+synapsys_lab = [
+  "defaults.json",
+  "web_bundle.json",
+  "web/app.js",
+  "web/bundle-manifest.json",
+  "web/index.html",
+  "web/styles.css"
+]

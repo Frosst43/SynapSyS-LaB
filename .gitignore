@@ -1,0 +1,53 @@
+# Only reviewed technical memory is shared from the private control plane.
+/.synapsys/*
+!/.synapsys/memory/
+/.synapsys/memory/*
+!/.synapsys/memory/README.md
+!/.synapsys/memory/CHANGELOG.md
+!/.synapsys/memory/CURRENT_STATE.md
+!/.synapsys/memory/DECISIONS.md
+!/.synapsys/memory/KNOWN_ISSUES.md
+!/.synapsys/memory/ROADMAP.md
+!/.synapsys/memory/PUBLICATION_STATE.md
+
+# Local environments, dependencies, caches and generated packages.
+.venv/
+venv/
+env/
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Runtime data, temporary files, logs and backups; never project evidence.
+/synapsys-lab/
+*.sqlite3
+*.sqlite3-*
+installation-secret
+*.log
+*.tmp
+*.swp
+*.bak
+*.backup
+
+# Credentials and local environment files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Downloaded AI models and large weights.
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx

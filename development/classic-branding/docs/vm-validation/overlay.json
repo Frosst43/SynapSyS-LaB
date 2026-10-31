@@ -1,0 +1,6 @@
+{
+  "base_disk": "/home/alex/Documentos/DEV/SynapSyS-OS/build/qemu-test.iDu5N2/install.qcow2",
+  "test_overlay": "/home/alex/Documentos/DEV/SynapSyS-OS/build/qemu-test.ithifpzk/install.qcow2",
+  "base_opened_read_only_by_qemu": true,
+  "OS_reinstalled": false
+}

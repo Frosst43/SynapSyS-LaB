@@ -1,0 +1,9 @@
+{
+  "kernel": "6.12.107-synapsys1-amd64",
+  "os_release": "NAME=\"SynapSyS OS\"\nPRETTY_NAME=\"SynapSyS OS 0.1.1\"\nID=synapsys\nID_LIKE=debian\nVERSION_ID=\"0.1.1\"\nVERSION=\"0.1.1 (foundation)\"\nVERSION_CODENAME=foundation\nDEBIAN_CODENAME=trixie\n",
+  "root": "/dev/vda2 ext4",
+  "boot_id_before": "335184bc-5641-47b8-9faa-759641e02f71",
+  "architecture": "x86_64",
+  "source_checkout_present": false,
+  "boot_id_after": "14a6a013-6854-407a-8e87-4896db0cea20"
+}

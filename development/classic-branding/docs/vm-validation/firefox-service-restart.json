@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "phase": "service-restart",
+  "browser": {
+    "name": "firefox",
+    "version": "140.15.0"
+  },
+  "checks": {
+    "packaged_emblem_visible": true,
+    "initial_health": true,
+    "full_state_preserved": true,
+    "UI_restored_schema_and_health": true,
+    "all_browser_resources_same_origin": true
+  },
+  "api_status": {
+    "api_version": "1",
+    "audit_events": [
+      {
+        "details": {
+          "from_schema_version": 1,
+          "plan_identity": "7d91b0de4fc620b43eea99cc821cbaaade0c701f1c45a0a72d5c98d8faa03417",
+          "preserved_record_count": 1,
+          "to_schema_version": 2
+        },
+        "event_id": 1,
+        "event_type": "migration_applied",
+        "migration_id": "foundation-v1-to-v2",
+        "occurred_at": "2026-09-12T20:58:28Z"
+      }
+    ],
+    "health": {
+      "database": "ok",
+      "status": "ok"
+    },
+    "identity": {
+      "name": "SynapSyS-Lab"
+    },
+    "installed_version": "0.0.0",
+    "migration_status": {
+      "applied_count": 1,
+      "latest": {
+        "applied_at": "2026-09-12T20:58:28Z",
+        "from_schema_version": 1,
+        "migration_id": "foundation-v1-to-v2",
+        "outcome": "applied",
+        "plan_identity": "7d91b0de4fc620b43eea99cc821cbaaade0c701f1c45a0a72d5c98d8faa03417",
+        "to_schema_version": 2
+      },
+      "schema_version": 2
+    }
+  }
+}

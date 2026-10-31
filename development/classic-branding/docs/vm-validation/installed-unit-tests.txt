@@ -1,0 +1,165 @@
+test_configuration_is_loopback_and_state_location_is_stable (test_foundation.FoundationTests.test_configuration_is_loopback_and_state_location_is_stable) ... ok
+test_database_and_application_directory_symlinks_are_rejected (test_foundation.FoundationTests.test_database_and_application_directory_symlinks_are_rejected) ... ok
+test_initialization_is_deterministic_and_preserves_private_records (test_foundation.FoundationTests.test_initialization_is_deterministic_and_preserves_private_records) ... ok
+test_schema_contains_only_foundation_entities (test_foundation.FoundationTests.test_schema_contains_only_foundation_entities) ... ok
+test_unsupported_existing_schema_is_rejected_without_change (test_foundation.FoundationTests.test_unsupported_existing_schema_is_rejected_without_change) ... ok
+test_non_loopback_host_header_is_rejected (test_host.HostTests.test_non_loopback_host_header_is_rejected) ... ok
+test_server_binds_only_to_loopback_and_reports_required_status (test_host.HostTests.test_server_binds_only_to_loopback_and_reports_required_status) ... ok
+test_web_root_has_explicit_foundation_diagnostic (test_host.HostTests.test_web_root_has_explicit_foundation_diagnostic) ... /usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f14e50>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f14f40>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f155d0>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f15f30>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f16020>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f166b0>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e90220>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e90310>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f16980>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e917b0>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e91990>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e91c60>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e91d50>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e91f30>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e92980>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/socket.py:744: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e92020>
+  def readable(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_invalid_packaged_plan_is_rejected_without_persistence (test_update_api.UpdateAPITests.test_invalid_packaged_plan_is_rejected_without_persistence) ... ok
+test_local_database_errors_return_controlled_json_without_mutation (test_update_api.UpdateAPITests.test_local_database_errors_return_controlled_json_without_mutation) ... ok
+test_two_step_contract_requires_exact_reviewed_identity (test_update_api.UpdateAPITests.test_two_step_contract_requires_exact_reviewed_identity) ... ok
+test_update_endpoints_reject_non_loopback_host_and_extra_input (test_update_api.UpdateAPITests.test_update_endpoints_reject_non_loopback_host_and_extra_input) ... ok
+test_audit_failure_rolls_back_state_history_and_metadata (test_updates.UpdateEngineTests.test_audit_failure_rolls_back_state_history_and_metadata) ... ok
+test_invalid_plan_and_wrong_identity_leave_database_unchanged (test_updates.UpdateEngineTests.test_invalid_plan_and_wrong_identity_leave_database_unchanged) ... ok
+test_plan_identity_is_stable_and_registry_is_closed (test_updates.UpdateEngineTests.test_plan_identity_is_stable_and_registry_is_closed) ... ok
+test_preflight_is_read_only_and_valid_confirmation_is_atomic (test_updates.UpdateEngineTests.test_preflight_is_read_only_and_valid_confirmation_is_atomic) ... /opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f166b0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e92110>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e91e40>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f155d0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f16980>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e92a70>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e91f30>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e90310>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e93880>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e93790>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e93b50>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50040>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50130>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742f14e50>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e932e0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50310>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50220>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d508b0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d507c0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d509a0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742e934c0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50b80>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50c70>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50d60>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50e50>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d50f40>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d51030>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d51120>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d51210>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d51300>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab/state.py:209: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8742d513f0>
+  connection.execute("PRAGMA query_only = ON")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_repeated_confirmation_is_idempotent (test_updates.UpdateEngineTests.test_repeated_confirmation_is_idempotent) ... ok
+test_reused_migration_id_with_different_plan_identity_fails_closed (test_updates.UpdateEngineTests.test_reused_migration_id_with_different_plan_identity_fails_closed) ... ok
+test_stale_confirmation_does_not_mutate_state (test_updates.UpdateEngineTests.test_stale_confirmation_does_not_mutate_state) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.551s
+
+OK

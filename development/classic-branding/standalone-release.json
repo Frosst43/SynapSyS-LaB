@@ -1,0 +1,27 @@
+{
+  "contract": "synapsys_standalone_release.v1",
+  "target_platform": "linux",
+  "package": {
+    "kind": "python_wheel",
+    "source": "pyproject.toml",
+    "runtime_dependencies": "none"
+  },
+  "launch_probe": {
+    "kind": "http_loopback",
+    "entry_point": "synapsys-lab",
+    "timeout_seconds": 20,
+    "port": 8765,
+    "path": "/healthz",
+    "expected_status": 200
+  },
+  "mutable_data": {
+    "kind": "xdg_data_home",
+    "relative_root": "synapsys-lab"
+  },
+  "authority": {
+    "source_of_truth": "PRODUCT_PROJECT",
+    "factory_runtime_dependency_allowed": false,
+    "external_network_required": false,
+    "generated_commands_allowed": false
+  }
+}

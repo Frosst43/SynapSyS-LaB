@@ -1,0 +1,50 @@
+{
+  "contract": "synapsys_lab_update_diagnostics.v1",
+  "persistence_rule": "Rejected preflights and confirmations do not create migration-history or audit records.",
+  "outcomes": {
+    "ready": {
+      "changed": false,
+      "confirmation_required": true,
+      "meaning": "The packaged plan is valid for the current private schema and may be explicitly confirmed with its exact plan identity."
+    },
+    "applied": {
+      "changed": true,
+      "confirmation_required": false,
+      "meaning": "State metadata, migration history, and one success audit event were committed atomically."
+    },
+    "already_applied": {
+      "changed": false,
+      "confirmation_required": false,
+      "meaning": "The same migration identity is already durable; replay creates no records."
+    },
+    "rejected": {
+      "changed": false,
+      "confirmation_required": false,
+      "diagnostic_codes": [
+        "unknown_packaged_migration",
+        "migration_identifier_invalid",
+        "source_schema_version_invalid",
+        "schema_transition_not_sequential",
+        "description_missing",
+        "metadata_key_prohibited",
+        "metadata_key_duplicated",
+        "metadata_value_invalid",
+        "migration_lineage_mismatch",
+        "source_version_mismatch",
+        "plan_identity_mismatch"
+      ]
+    },
+    "stale_preflight": {
+      "changed": false,
+      "confirmation_required": false,
+      "diagnostic_codes": ["source_version_changed"],
+      "meaning": "The schema version no longer matches the reviewed plan. A new preflight is required."
+    },
+    "transaction_rolled_back": {
+      "changed": false,
+      "confirmation_required": false,
+      "diagnostic_codes": ["atomic_update_failed"],
+      "meaning": "A local database failure aborted and rolled back the complete transaction."
+    }
+  }
+}

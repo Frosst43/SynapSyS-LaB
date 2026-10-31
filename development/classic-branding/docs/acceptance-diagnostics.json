@@ -1,0 +1,70 @@
+{
+  "contract": "synapsys_lab_acceptance_diagnostics.v1",
+  "scope": "Expected outcomes and complete database-snapshot relations for Python acceptance verification.",
+  "package_identity": {
+    "distribution": "synapsys-lab",
+    "version": "0.0.0",
+    "runtime_dependencies": [],
+    "bind_host": "127.0.0.1",
+    "state_is_package_owned": false
+  },
+  "snapshot_tables": [
+    "app_metadata",
+    "private_state",
+    "migration_history",
+    "audit_events"
+  ],
+  "scenarios": {
+    "valid_confirmed_update": {
+      "preflight_outcome": "ready",
+      "confirmation_outcome": "applied",
+      "snapshot_relation": "private_state_equal; schema_version_1_to_2; one_history_row_added; one_matching_audit_row_added",
+      "diagnostic_codes": []
+    },
+    "idempotent_replay": {
+      "outcome": "already_applied",
+      "snapshot_relation": "complete_snapshot_equal",
+      "changed": false,
+      "audit_event_recorded": false
+    },
+    "migration_lineage_conflict": {
+      "outcome": "rejected",
+      "snapshot_relation": "complete_snapshot_equal",
+      "diagnostic_codes": ["migration_lineage_mismatch"]
+    },
+    "invalid_packaged_migration": {
+      "outcome": "rejected",
+      "snapshot_relation": "complete_snapshot_equal",
+      "diagnostic_codes": ["schema_transition_not_sequential"]
+    },
+    "unreviewed_identity": {
+      "outcome": "rejected",
+      "snapshot_relation": "complete_snapshot_equal",
+      "diagnostic_codes": ["plan_identity_mismatch"]
+    },
+    "stale_confirmation": {
+      "outcome": "stale_preflight",
+      "snapshot_relation": "confirmation_snapshot_equal",
+      "diagnostic_codes": ["source_version_changed"]
+    },
+    "transaction_failure": {
+      "outcome": "transaction_rolled_back",
+      "snapshot_relation": "complete_snapshot_equal",
+      "changed": false,
+      "audit_event_recorded": false,
+      "diagnostic_codes": ["atomic_update_failed"]
+    },
+    "package_replacement": {
+      "outcome": "state_reopened",
+      "snapshot_relation": "complete_snapshot_equal",
+      "required_separation": "database_path_outside_both_package_bundle_directories"
+    },
+    "loopback_runtime": {
+      "status_path": "/api/v1/status",
+      "expected_health": {"status": "ok", "database": "ok"},
+      "non_loopback_host_error": "non_loopback_host_rejected",
+      "outbound_connect_policy": "reject_every_non_loopback_destination"
+    }
+  },
+  "verification_note": "These values are expectations for the trusted verification runtime and do not assert that installation, startup, tests, or packaging have occurred."
+}

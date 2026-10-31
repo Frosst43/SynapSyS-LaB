@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "wheel_sha256": "adc57405125be1a56d50b84dfc762a24b6938bddf51fda61e974d669f124435d",
+  "installed_files_match_wheel": 13,
+  "web_bundle_verified": true,
+  "factory_import_unavailable": true,
+  "factory_source_path_absent": true,
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "package_location": "/opt/synapsys-lab/lib/python3.13/site-packages/synapsys_lab"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "synapsys-lab-local-web-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free offline web bundle for the SynapSyS-Lab loopback host",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node --test tests/bundle.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

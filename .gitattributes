@@ -1,0 +1,2 @@
+# Preserve the raw unittest output used as verification evidence.
+development/classic-branding/docs/vm-validation/initial-harness-no-loopback.txt -whitespace

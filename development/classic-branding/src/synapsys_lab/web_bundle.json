@@ -1,0 +1,23 @@
+{
+  "contract": "synapsys_lab_packaged_web_bundle.v1",
+  "install_relative_directory": "web",
+  "manifest": "bundle-manifest.json",
+  "files": [
+    {
+      "path": "app.js",
+      "sha256": "264a3d537c3be858b61eee86cf095827c3dd699794cc550d8c636657c1cbedc0"
+    },
+    {
+      "path": "bundle-manifest.json",
+      "sha256": "54d4d20f9a6e90de0dee780f2cf61022cd5c5e55b5cb794a6f6c8d6c7ce986d9"
+    },
+    {
+      "path": "index.html",
+      "sha256": "babd2d9ed00dd65ca3dab143c12f6a963f82ebdfaf7ec4a641769aa84eb9e742"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "65ac16a9c40c1a99e3cd2a73d22b34ca31ef5d71062d363a3b6d53e76fc5b453"
+    }
+  ]
+}

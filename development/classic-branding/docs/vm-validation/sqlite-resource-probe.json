@@ -1,0 +1,16 @@
+{
+  "finding": "LAB-VM-01",
+  "status": "CONFIRMED_RESOURCE_LIFETIME_ISSUE",
+  "wheel_sha256": "adc57405125be1a56d50b84dfc762a24b6938bddf51fda61e974d669f124435d",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "external_network": "none",
+  "probe_input": "exact wheel extracted in a fresh container; no source checkout",
+  "conditions": "GC temporarily disabled to measure deterministic connection ownership; restored in finally",
+  "status_calls": 20,
+  "open_database_fds_before": 0,
+  "open_database_fds_after_calls": 20,
+  "open_database_fds_after_explicit_gc": 0,
+  "unclosed_database_resource_warnings": 20,
+  "data_loss_observed": false,
+  "product_source_changed": false
+}

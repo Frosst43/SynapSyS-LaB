@@ -1,0 +1,31 @@
+{
+  "contract": "synapsys_lab_web_bundle.v1",
+  "bundle_version": "1",
+  "api_version": "1",
+  "entrypoint": "index.html",
+  "base_path": "/",
+  "files": [
+    {
+      "path": "app.js",
+      "kind": "javascript",
+      "media_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "index.html",
+      "kind": "html",
+      "media_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "styles.css",
+      "kind": "css",
+      "media_type": "text/css; charset=utf-8"
+    }
+  ],
+  "runtime_constraints": {
+    "same_origin_api_prefix": "/api/v1/",
+    "remote_resources": false,
+    "service_worker": false,
+    "installable_browser_application": false,
+    "application_gpu_api": false
+  }
+}

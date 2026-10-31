@@ -1,0 +1,78 @@
+{
+  "contract": "synapsys_lab_observer_state_policy.v1",
+  "policy_id": "observer-private-state",
+  "policy_version": "1",
+  "schema_version": 1,
+  "foundation_snapshot_id": "hyperia-project-snapshot-4a7e430d803dbdd2b0f3c643fdf30f18564206b020e6cb41dc62179612773cb4",
+  "foundation_package_sha256": "defeec3637fb6730f2890cc7addeb9c5c4c100c5f1431ff0c9bd686489c2bb2a",
+  "foundation_database": "private-state.sqlite3",
+  "observer_database": "observer-state.sqlite3",
+  "private_root": "existing Foundation XDG application directory",
+  "directory_mode": "0700",
+  "file_mode": "0600",
+  "bootstrap_migration": {
+    "migration_id": "observer-bootstrap-v1",
+    "from_version": 0,
+    "to_version": 1,
+    "explicit_authorization_required": true,
+    "reviewed_plan_identity_required": true,
+    "plan_binds": ["schema_identity", "foundation_snapshot_sha256"],
+    "consistent_foundation_backup_required": true,
+    "package_installation": false,
+    "foundation_schema_changed": false
+  },
+  "entity_kinds": ["source", "observation", "execution", "test", "metric", "model", "cursor", "comparison", "report", "policy"],
+  "audit_event_types": ["startup", "shutdown", "root_registered", "root_rejected", "ingestion", "parse_error", "comparison", "export", "private_change", "authorization", "authorization_rejected", "capability_forbidden", "migration_applied"],
+  "canonical_json": {
+    "encoding": "UTF-8",
+    "sort_keys": true,
+    "ensure_ascii": false,
+    "allow_nan": false,
+    "maximum_document_bytes": 1048576,
+    "maximum_value_depth": 20,
+    "maximum_values": 100000
+  },
+  "history": {
+    "revision_identity": ["kind", "entity_id", "content_sha256"],
+    "replay_rewinds_head": false,
+    "automatic_deletion": false,
+    "complete_log_copy": false,
+    "canonical_validation_and_redaction_owner": "component-domain-services and component-format-adapters"
+  },
+  "audit": {
+    "append_only": true,
+    "mutation_and_event_share_transaction": true,
+    "idempotency_key_conflicts": "reject",
+    "hash_algorithm": "SHA256",
+    "external_signature_or_producer_certification": false,
+    "maximum_page_items": 100,
+    "free_text_payloads": false
+  },
+  "recovery": {
+    "backup_directory": "backups",
+    "prepared_state_directory": "recovery",
+    "receipt_written_last": true,
+    "live_state_overwritten": false,
+    "explicit_authorization_required": true,
+    "foundation_supported_versions": [1, 2],
+    "observer_supported_versions": [1],
+    "older_package_over_new_schema_without_compatibility": false
+  },
+  "preserved_foundation_files": {
+    "src/synapsys_lab/state.py": "b048b77674c0c21c5ea52041281c9709aa1b0184b9b78cdf1a1d221e3c63296b",
+    "src/synapsys_lab/updates.py": "3300708053569b55f7234acd26b2095d6f4cfc897be2887e04be038ad29470b3",
+    "tests/test_foundation.py": "34da575717baac26648580444318be6d64feeea761aea46f4b320d6e1fad0ac6",
+    "tests/test_updates.py": "032d18371aa92b9988e06a619b174c02705b4d6e1f22b9b98afee99eb42197dc",
+    "tests/test_regression_e949c6010be9459cb47df720ec2903ea.py": "8be0c66a0ef9bae753eac427c81d30b1cdd11ea0097eb0acef86b70011888bca",
+    "web/index.html": "babd2d9ed00dd65ca3dab143c12f6a963f82ebdfaf7ec4a641769aa84eb9e742",
+    "src/synapsys_lab/web/index.html": "babd2d9ed00dd65ca3dab143c12f6a963f82ebdfaf7ec4a641769aa84eb9e742"
+  },
+  "verification": {
+    "execution_status": "NOT_EXECUTED",
+    "test_file": "tests/test_observer_state.py",
+    "required_profiles": ["shared.artifact-manifest.v1", "python.static-analysis.v1", "python.unit-tests.v1", "python.integration-tests.v1"],
+    "candidate_hash_assignment": "trusted materialization runtime",
+    "acceptance_refs": ["acceptance-a10", "acceptance-a36", "acceptance-a43", "acceptance-foundation-upgrade"],
+    "scope_limit": "Persistence and synthetic state recovery only; installed-wheel upgrade evidence belongs to the dependent packaging order."
+  }
+}
