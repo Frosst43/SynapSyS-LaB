@@ -3,7 +3,7 @@
 **Fecha:** 2026-10-31  
 **Estado:** CANDIDATO EN REVISIÓN — no instalado, no publicado, pruebas de integración no ejecutadas  
 **Base:** rama `dev/lab-synapsys-incidents-20261031`  
-**Repositorio SynapSyS:** referencia estrictamente de solo lectura.
+**Repositorio SynapSyS:** referencia estrictamente de solo lectura; rama de compatibilidad elegida por el operador: `develop` (SHA revisado `b17b4cb6eef7a77c75051df4cf56fe9e2559758d`). Las ramas experimentales no definen el contrato oficial.
 
 ## Alcance de esta entrega
 
