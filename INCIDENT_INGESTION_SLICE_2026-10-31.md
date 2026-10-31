@@ -42,8 +42,8 @@ Para verificar en copia aislada de un checkout autorizado y sin instalar Lab:
 
 ```bash
 cd development/classic-branding
-python3 -m unittest discover -s tests -t . -p 'test_incident*.py' -v
-python3 -m unittest tests.test_factory_source tests.test_safe_ingestion tests.test_observer_state tests.test_manifest -v
+PYTHONPATH=src python3 -m unittest discover -s tests -t . -p 'test_incident*.py' -v
+PYTHONPATH=src python3 -m unittest tests.test_factory_source tests.test_safe_ingestion tests.test_observer_state tests.test_manifest -v
 ```
 
 Después corresponde la suite integral, las pruebas de paquete y una revisión independiente de seguridad. No atribuir a esta rama las 146 pruebas históricas de un snapshot distinto.
