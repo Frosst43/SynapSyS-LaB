@@ -34,7 +34,7 @@ FILESYSTEM_DEPTH = 8
 RECORDS_PER_CYCLE = 100
 FAMILIES = frozenset({"synapsys", "engineer", "hyperia", "training",
                       "validation", "external_audit", "observation_event",
-                      "factory_checks"})
+                      "factory_checks", "incident_receipts"})
 _COMPONENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z")
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
 _FORBIDDEN_COMPONENTS = frozenset({
@@ -53,6 +53,11 @@ _FACTORY_LOG_NAMES = frozenset({
     "regression.log", "api_smoke.log", "security.log", "package.log",
 })
 _FACTORY_BYTE_KINDS = frozenset({"factory_report_bytes", "factory_log_bytes"})
+# Private SynapSyS incident receipts v1/v2: an explicitly registered closed
+# family. The reader never attempts to interpret receipt content.
+_INCIDENT_FILENAME = re.compile(r"incident-[0-9a-f]{32}\.json\Z")
+_INCIDENT_MAX_BYTES = 256 * 1024
+_OPAQUE_WHOLE_FILE_KINDS = _FACTORY_BYTE_KINDS | {"incident_receipt_bytes"}
 _FORBIDDEN_TOP = frozenset({"proc", "sys", "dev", "run"})
 _PROCESS_LOCK = Lock()
 
@@ -114,6 +119,10 @@ def _absolute_parts(value):
 def _file_kind(parts, family):
     name = parts[-1]
     # This explicitly selected profile never falls through to generic rules.
+    if family == "incident_receipts":
+        if _INCIDENT_FILENAME.fullmatch(name):
+            return "incident_receipt_bytes"
+        raise IngestionError("FILE_NOT_ALLOWLISTED")
     if family == "factory_checks":
         if name in _FACTORY_REPORT_NAMES:
             return "factory_report_bytes"
@@ -437,6 +446,8 @@ class SafeIngestion:
         diagnostics = []
         with root.file(parts) as descriptor:
             before = os.fstat(descriptor)
+            if kind == "incident_receipt_bytes" and before.st_size > _INCIDENT_MAX_BYTES:
+                raise IngestionError("FILE_SIZE_LIMIT")
             stamp = _stamp(before)
             start = 0
             if cursor:
@@ -503,7 +514,7 @@ class SafeIngestion:
         records = []
         for offset, frame in frames:
             try:
-                if kind in _FACTORY_BYTE_KINDS:
+                if kind in _OPAQUE_WHOLE_FILE_KINDS:
                     # Opaque whole files: parsing is an unchanged library
                     # consumer's responsibility, never source-opening authority.
                     pass
