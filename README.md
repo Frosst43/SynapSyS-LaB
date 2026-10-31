@@ -2,6 +2,8 @@
 
 Private development repository shared between the operator, GPT Web and Codex. SynapSyS-Lab is a separate product; this repository does not contain the SynapSyS factory.
 
+**Compatibility source selected by the operator:** `Frosst43/SynapSyS` branch `develop`, read-only. Recheck and record the current upstream commit before each compatibility update. Other upstream branches are comparative only; never change SynapSyS from Lab.
+
 ## Start here
 
 - [Current development baseline and continuation](CONTINUIDAD_LAB.md).
