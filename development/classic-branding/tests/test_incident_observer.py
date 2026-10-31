@@ -14,7 +14,7 @@ from unittest import mock
 
 from synapsys_lab import safe_ingestion as ingestion
 from synapsys_lab.incident_observer import consume_incident_receipts, _identity
-from synapsys_lab.local_auth import LocalSecurity, read_access_code
+from synapsys_lab.local_auth import AuthenticationError, LocalSecurity, read_access_code
 from synapsys_lab.observer_state import ObserverStateStore
 from synapsys_lab.state import PrivateStateStore
 
@@ -259,7 +259,7 @@ class IncidentObserverIntegrationTests(unittest.TestCase):
         self.write(incident())
         before = self.store.snapshot()
         with mock.patch.object(os, "pread", wraps=os.pread) as pread:
-            with self.assertRaises(Exception):
+            with self.assertRaises(AuthenticationError):
                 self.service.cycle("invalid", "invalid", self.source_id,
                                    consume=consume_incident_receipts)
         pread.assert_not_called()
