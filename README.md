@@ -2,11 +2,14 @@
 
 Private development repository shared between the operator, GPT Web and Codex. SynapSyS-Lab is a separate product; this repository does not contain the SynapSyS factory.
 
+**Compatibility source selected by the operator:** `Frosst43/SynapSyS` branch `develop`, read-only. Recheck and record the current upstream commit before each compatibility update. Other upstream branches are comparative only; never change SynapSyS from Lab.
+
 ## Start here
 
 - [Current development baseline and continuation](CONTINUIDAD_LAB.md).
 - [Reconstructed evidence-binding review — DRAFT, not the missing original](EVIDENCE_BINDING_RECONSTRUCTED_2026-10-31.md).
 - [Compatibility with current SynapSyS (read-only contracts, v1/v2 incidents)](SYNAPSYS_COMPATIBILITY_2026-10-31.md).
+- [Closed incident ingestion and persistent Observer revisions — draft](INCIDENT_INGESTION_SLICE_2026-10-31.md).
 - [Reviewed technical project memory](.synapsys/memory/PUBLICATION_STATE.md).
 - [Application documentation](development/classic-branding/README.md).
 - [Historical VM handoff](HANDOFF_VM_2026-09-12.md).

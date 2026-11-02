@@ -886,7 +886,7 @@ class FactorySourceTests(unittest.TestCase):
             "bytes_per_cycle": 4194304, "bytes_per_minute": 16777216,
             "poll_seconds": 5, "records_per_cycle": 100,
         })
-        self.assertEqual(set(policy["allowlist"]["families"]), set(OLD_FAMILIES) | {"factory_checks"})
+        self.assertEqual(set(policy["allowlist"]["families"]), set(OLD_FAMILIES) | {"factory_checks", "incident_receipts"})
         self.assertEqual(set(policy["allowlist"]["families"]), ingestion.FAMILIES)
         self.assertEqual(policy["allowlist"]["generic_rule_families"], list(OLD_FAMILIES))
         self.assertEqual(policy["allowlist"]["documents"], ["*.json", "*.jsonl"])
