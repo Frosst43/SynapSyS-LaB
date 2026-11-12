@@ -62,7 +62,10 @@ def _valid_entry(entry):
     if (not _safe_path(entry["schema_path"])
             or type(entry["schema_id"]) is not str
             or _SCHEMA_ID.fullmatch(entry["schema_id"]) is None
-            or entry["schema_id"].rsplit("/", 1)[-1] != entry["schema_path"].rsplit("/", 1)[-1]
+            or (entry["schema_id"].rsplit("/", 1)[-1] != entry["schema_path"].rsplit("/", 1)[-1]
+                and (entry["schema_path"], entry["schema_id"]) != (
+                    "schemas/agent_response_schema.json",
+                    "https://synapsys.local/schemas/runtime_result.v1.json"))
             or type(entry["schema_sha256"]) is not str
             or _SHA256.fullmatch(entry["schema_sha256"]) is None
             or entry["status"] not in ("ACTIVE", "COMPATIBILITY")
