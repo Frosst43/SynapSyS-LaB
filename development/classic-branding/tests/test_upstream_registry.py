@@ -158,6 +158,20 @@ class UpstreamRegistryTests(unittest.TestCase):
                 self.assertEqual(observed["state"], "INVALID_UNVERIFIED")
                 self.assertIn("SIZE_LIMIT", observed["diagnostics"])
 
+    def test_only_exact_historical_runtime_result_alias_is_permitted(self):
+        entry = fixture()["entries"][0]
+        entry["schema_path"] = "schemas/agent_response_schema.json"
+        entry["schema_id"] = "https://synapsys.local/schemas/runtime_result.v1.json"
+        self.assertTrue(module._valid_entry(entry))
+        entry["schema_id"] = "https://synapsys.local/schemas/another.v1.json"
+        self.assertFalse(module._valid_entry(entry))
+
+    def test_oversize_bytes_are_not_hashed(self):
+        raw = b"x" * (module.MAX_REGISTRY_BYTES + 1)
+        observed = module.inspect_contract_registry(raw)
+        self.assertIsNone(observed["source_bytes_sha256"])
+        self.assertIn("SIZE_LIMIT", observed["diagnostics"])
+
     def test_unknown_contract_can_exist_but_never_becomes_tracked(self):
         document = fixture()
         path = "schemas/other_v1_schema.json"
