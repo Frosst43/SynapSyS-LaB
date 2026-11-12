@@ -102,7 +102,8 @@ def inspect_contract_registry(raw):
         "source_repository": UPSTREAM_REPOSITORY,
         "source_branch": UPSTREAM_BRANCH,
         "baseline_commit": UPSTREAM_COMMIT,
-        "source_bytes_sha256": sha256(raw).hexdigest() if type(raw) is bytes else None,
+        "source_bytes_sha256": (sha256(raw).hexdigest() if type(raw) is bytes and len(raw) <= MAX_REGISTRY_BYTES
+                                else None),
         "registry_digest_matches": False,
         "baseline_matches": False,
         "entries_count": None,
