@@ -10,6 +10,7 @@ Private development repository shared between the operator, GPT Web and Codex. S
 - [Reconstructed evidence-binding review — DRAFT, not the missing original](EVIDENCE_BINDING_RECONSTRUCTED_2026-10-31.md).
 - [Compatibility with current SynapSyS (read-only contracts, v1/v2 incidents)](SYNAPSYS_COMPATIBILITY_2026-10-31.md).
 - [Upstream `develop` registry and multidomain adaptation plan — 2026-11-12](UPSTREAM_COMPATIBILITY_REVIEW_2026-11-12.md).
+- [PR #1–#4 joint audit — 2026-11-13 (28 pure tests PASS; full suite blocked)](AUDITORIA_PR1_PR4_2026-11-13.md).
 - [Closed incident ingestion and persistent Observer revisions — draft](INCIDENT_INGESTION_SLICE_2026-10-31.md).
 - [Reviewed technical project memory](.synapsys/memory/PUBLICATION_STATE.md).
 - [Application documentation](development/classic-branding/README.md).
