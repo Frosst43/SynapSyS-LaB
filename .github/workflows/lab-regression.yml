@@ -1,0 +1,72 @@
+name: Lab isolated synthetic regressions
+
+on:
+  push:
+    branches:
+      - dev/lab-upstream-registry-20261112
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Lab without stored credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare private ephemeral state
+        shell: bash
+        run: |
+          umask 077
+          mkdir -p "${RUNNER_TEMP}/lab-home" "${RUNNER_TEMP}/lab-xdg" "${RUNNER_TEMP}/lab-tmp"
+          chmod 700 "${RUNNER_TEMP}/lab-home" "${RUNNER_TEMP}/lab-xdg" "${RUNNER_TEMP}/lab-tmp"
+
+      - name: Syntax-check Python sources (no writes)
+        shell: bash
+        working-directory: development/classic-branding
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          files = sorted([*Path("src").rglob("*.py"), *Path("tests").rglob("*.py")])
+          for file in files:
+              ast.parse(file.read_text(encoding="utf-8"), filename=str(file))
+          print(f"PYTHON_SYNTAX_OK {len(files)}")
+          PY
+
+      - name: Run complete Python unittest suite in isolated state
+        shell: bash
+        working-directory: development/classic-branding
+        env:
+          HOME: ${{ runner.temp }}/lab-home
+          XDG_DATA_HOME: ${{ runner.temp }}/lab-xdg
+          TMPDIR: ${{ runner.temp }}/lab-tmp
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: "1"
+          PIP_NO_INDEX: "1"
+        run: |
+          python3 -m unittest discover -s tests -t . -p 'test_*.py' -v
+
+      - name: Run Node.js source tests (browser qualification separate)
+        shell: bash
+        working-directory: development/classic-branding
+        env:
+          HOME: ${{ runner.temp }}/lab-home
+          XDG_DATA_HOME: ${{ runner.temp }}/lab-xdg
+          TMPDIR: ${{ runner.temp }}/lab-tmp
+        run: |
+          node --test web/tests/app.test.mjs web/tests/bundle.test.mjs
+
+      - name: Mark browser and native-enforcement evidence not qualified
+        shell: bash
+        run: |
+          echo "BROWSER_ACCEPTANCE=NOT_EXECUTED"
+          echo "NATIVE_ISOLATION_ENFORCEMENT=NOT_EXECUTED"
+          echo "HOST_SYNAPSYS=NOT_ACCESSED"
