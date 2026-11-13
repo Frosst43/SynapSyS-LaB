@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - dev/lab-upstream-registry-20261112
+    paths:
+      - 'development/classic-branding/**'
+      - '.github/workflows/lab-regression.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +18,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout Lab without stored credentials
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 pinned by exact commit
         with:
           persist-credentials: false
 
