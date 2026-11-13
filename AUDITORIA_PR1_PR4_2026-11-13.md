@@ -37,6 +37,8 @@ PYTHONPATH=src python3 -m unittest tests.test_incident_receipts tests.test_upstr
 
 Adicionalmente, un generador **local, no incluido en el repo** con semilla `130711` sometió ambos analizadores a 1.500 mutaciones cada uno. Total: **3.000 documentos adversariales**, **0 excepciones inesperadas**. Esta prueba no sustituye fuzzing formal ni la validación de origen.
 
+**Comprobación aislada adicional del consumidor de PR #3:** se reprodujo exactamente `src/synapsys_lab/incident_observer.py` (SHA-1 de blob Git `b6f9c87f43af87b1b55f706571737c308d9e8859`). Se ejecutaron **11/11 pruebas locales PASS** con dobles deliberados para `SafeIngestion.SourceBytes`, resolución de ruta y almacenamiento. Cubren proyecciones v1/v2, redacción de campos brutos, entradas malformadas, límites y coherencia, digests, segregación por fuente y ausencia de escritura ante errores. **Estas 11 no son pruebas de integración con SQLite ni del ingestor real**, y no pertenecen a la suite versionada de Lab. Se presentan por separado de las 28 pruebas exactas de código y test.
+
 Los componentes de estado, ingestor, autenticación, host, UI y packaging **no** se materializaron en ese entorno, por lo que estas cifras no califican su funcionamiento.
 
 ## Ejecución CI de la suite completa: BLOQUEADA
